@@ -1,0 +1,2 @@
+{"received_at": "2026-05-16T20:32:19.623646+00:00", "type": "event", "event": "form_start", "sessionId": "test-session"}
+{"received_at": "2026-05-16T20:36:02.551829+00:00", "type": "event", "event": "form_start", "received_at_client": "2026-05-16T20:36:02.549Z", "sessionId": "660f45a3-2302-4a45-b497-26cd16d10c90"}

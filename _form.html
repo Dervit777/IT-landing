@@ -1,0 +1,184 @@
+    <section class="form-section section" id="form">
+      <div class="container">
+        <div class="form-section__layout">
+          <div class="form-section__info reveal">
+            <h2 class="section__title">Расскажите о задаче</h2>
+            <p class="section__desc">Два шага: контекст без контактов, затем куда прислать shortlist.</p>
+            <ul class="form-section__notes">
+              <li>Шаг 1 — около 2 минут</li>
+              <li>Контакты — только на шаге 2</li>
+            </ul>
+            <div class="wizard-progress" id="wizardProgress">
+              <span class="wizard-progress__step wizard-progress__step--active" data-step-indicator="1">Задача</span>
+              <span class="wizard-progress__line"></span>
+              <span class="wizard-progress__step" data-step-indicator="2">Контакты</span>
+            </div>
+          </div>
+          <div class="lead-form-wrap reveal reveal--delay">
+            <form class="lead-form" id="leadForm" novalidate>
+              <input type="hidden" name="product" id="formProduct" value="">
+              <input type="hidden" name="landing_variant" id="landingVariant" value="v1">
+              <input type="hidden" name="session_id" id="sessionId" value="">
+              <input type="hidden" name="utm_source" id="utmSource" value="">
+              <input type="hidden" name="utm_medium" id="utmMedium" value="">
+              <input type="hidden" name="utm_campaign" id="utmCampaign" value="">
+
+              <div class="wizard-step" id="wizardStepA" data-wizard-step="a">
+                <h3 class="lead-form__step-title">Шаг 1 — о задаче</h3>
+                <fieldset class="field field--checkboxes">
+                  <legend class="field__label">Категории IT <span class="field__required">*</span></legend>
+                  <div class="checkbox-grid">
+                    <label class="checkbox"><input type="checkbox" name="categories" value="cloud_infra"> Облако и инфраструктура</label>
+                    <label class="checkbox"><input type="checkbox" name="categories" value="security_soc"> ИБ и SOC</label>
+                    <label class="checkbox"><input type="checkbox" name="categories" value="dev_integration"> Разработка и интеграции</label>
+                    <label class="checkbox"><input type="checkbox" name="categories" value="erp_crm"> Внедрение ERP/CRM</label>
+                    <label class="checkbox"><input type="checkbox" name="categories" value="support_outsource"> Аутсорс поддержки</label>
+                    <label class="checkbox"><input type="checkbox" name="categories" value="telecom"> Телеком и связь</label>
+                    <label class="checkbox"><input type="checkbox" name="categories" value="bi_analytics"> Аналитика и BI</label>
+                    <label class="checkbox"><input type="checkbox" name="categories" value="saas_procurement"> Закупка ПО / SaaS</label>
+                    <label class="checkbox"><input type="checkbox" name="categories" value="other" id="categoryOther"> Другое</label>
+                  </div>
+                  <div class="field field--nested" id="categoryOtherWrap" hidden>
+                    <label class="field__label" for="categoryOtherText">Уточните</label>
+                    <input class="field__input" type="text" id="categoryOtherText" name="category_other_text" placeholder="Например: MDM">
+                  </div>
+                  <span class="field__error" id="categoriesError"></span>
+                </fieldset>
+                <fieldset class="field">
+                  <legend class="field__label">Главная боль <span class="field__required">*</span></legend>
+                  <div class="radio-list">
+                    <label class="radio"><input type="radio" name="pain_primary" value="time_comparison"> Время и сравнение КП</label>
+                    <label class="radio"><input type="radio" name="pain_primary" value="quality_selection"> Качество отбора</label>
+                    <label class="radio"><input type="radio" name="pain_primary" value="security_compliance"> ИБ и compliance</label>
+                    <label class="radio"><input type="radio" name="pain_primary" value="budget"> Бюджет</label>
+                    <label class="radio"><input type="radio" name="pain_primary" value="no_owner"> Нет владельца процесса</label>
+                  </div>
+                  <span class="field__error" id="pain_primaryError"></span>
+                </fieldset>
+                <div class="form-row">
+                  <div class="field">
+                    <label class="field__label" for="timeline">Срок <span class="field__required">*</span></label>
+                    <select class="field__input field__select" id="timeline" name="timeline" required>
+                      <option value="">Выберите</option>
+                      <option value="now_1m">Сейчас — в течение месяца</option>
+                      <option value="1_3m">1–3 месяца</option>
+                      <option value="3_6m">3–6 месяцев</option>
+                      <option value="exploring">Присматриваюсь</option>
+                    </select>
+                    <span class="field__error" id="timelineError"></span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="company_size">Размер компании <span class="field__required">*</span></label>
+                    <select class="field__input field__select" id="company_size" name="company_size" required>
+                      <option value="">Выберите</option>
+                      <option value="50_250">50–250</option>
+                      <option value="250_500">250–500</option>
+                      <option value="500_1000">500–1000</option>
+                      <option value="1000_plus">1000+</option>
+                    </select>
+                    <span class="field__error" id="company_sizeError"></span>
+                  </div>
+                </div>
+                <fieldset class="field">
+                  <legend class="field__label">Как часто ищете подрядчиков? <span class="field__required">*</span></legend>
+                  <div class="radio-list">
+                    <label class="radio"><input type="radio" name="search_frequency" value="weekly"> Часто</label>
+                    <label class="radio"><input type="radio" name="search_frequency" value="quarterly"> Раз в квартал</label>
+                    <label class="radio"><input type="radio" name="search_frequency" value="yearly"> Раз в год</label>
+                    <label class="radio"><input type="radio" name="search_frequency" value="rare"> Почти не ищем</label>
+                  </div>
+                  <span class="field__error" id="search_frequencyError"></span>
+                </fieldset>
+                <fieldset class="field">
+                  <legend class="field__label">Рассмотрели бы сервис подбора? <span class="field__required">*</span></legend>
+                  <div class="radio-list">
+                    <label class="radio"><input type="radio" name="delegate" value="yes"> Да</label>
+                    <label class="radio"><input type="radio" name="delegate" value="likely_yes"> Скорее да</label>
+                    <label class="radio"><input type="radio" name="delegate" value="if_transparent"> Если критерии прозрачны</label>
+                    <label class="radio"><input type="radio" name="delegate" value="no"> Нет</label>
+                  </div>
+                  <span class="field__error" id="delegateError"></span>
+                </fieldset>
+                <fieldset class="field">
+                  <legend class="field__label">Модель оплаты <span class="field__required">*</span></legend>
+                  <div class="radio-list">
+                    <label class="radio"><input type="radio" name="payment_model" value="fixed_fee"> Фикс за подбор</label>
+                    <label class="radio"><input type="radio" name="payment_model" value="success_fee"> % от контракта</label>
+                    <label class="radio"><input type="radio" name="payment_model" value="free_pilot"> Только бесплатный пилот</label>
+                    <label class="radio"><input type="radio" name="payment_model" value="not_willing"> Не готов платить</label>
+                  </div>
+                  <span class="field__error" id="payment_modelError"></span>
+                </fieldset>
+                <div class="field">
+                  <label class="field__label" for="role">Ваша роль <span class="field__required">*</span></label>
+                  <select class="field__input field__select" id="role" name="role" required>
+                    <option value="">Выберите</option>
+                    <option value="it_director">IT-директор / CIO</option>
+                    <option value="infra">Инфраструктура</option>
+                    <option value="security">ИБ / CISO</option>
+                    <option value="procurement">Закупки</option>
+                    <option value="ceo">Гендиректор</option>
+                    <option value="other">Другое</option>
+                  </select>
+                  <span class="field__error" id="roleError"></span>
+                </div>
+                <fieldset class="field">
+                  <legend class="field__label">Что удобнее? <span class="field__required">*</span></legend>
+                  <div class="radio-list">
+                    <label class="radio"><input type="radio" name="commitment" value="call_20m"> Созвон 20 мин</label>
+                    <label class="radio"><input type="radio" name="commitment" value="shortlist_email"> Shortlist на email</label>
+                    <label class="radio"><input type="radio" name="commitment" value="launch_news"> Только новости</label>
+                  </div>
+                  <span class="field__error" id="commitmentError"></span>
+                </fieldset>
+                <div class="field">
+                  <label class="field__label" for="comment">Комментарий</label>
+                  <textarea class="field__input field__textarea" id="comment" name="comment" rows="3"></textarea>
+                </div>
+                <button type="button" class="btn btn--primary btn--full" id="wizardNextA">Далее — контакты</button>
+              </div>
+
+              <div class="wizard-step" id="wizardStepB" data-wizard-step="b" hidden>
+                <h3 class="lead-form__step-title">Шаг 2 — контакты</h3>
+                <div class="field">
+                  <label class="field__label" for="company">Компания <span class="field__required">*</span></label>
+                  <input class="field__input" type="text" id="company" name="company" autocomplete="organization">
+                  <span class="field__error" id="companyError"></span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="name">ФИО <span class="field__required">*</span></label>
+                  <input class="field__input" type="text" id="name" name="name" autocomplete="name">
+                  <span class="field__error" id="nameError"></span>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label class="field__label" for="email">Email <span class="field__required">*</span></label>
+                    <input class="field__input" type="email" id="email" name="email" autocomplete="email">
+                    <span class="field__error" id="emailError"></span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="phone">Телефон <span class="field__required">*</span></label>
+                    <input class="field__input" type="tel" id="phone" name="phone" autocomplete="tel">
+                    <span class="field__error" id="phoneError"></span>
+                  </div>
+                </div>
+                <label class="checkbox checkbox--consent">
+                  <input type="checkbox" id="consent">
+                  <span>Согласен на обработку ПДн (<a href="#" class="link">политика</a>).</span>
+                </label>
+                <span class="field__error" id="consentError"></span>
+                <div class="form-message form-message--error" id="formError" role="alert" hidden></div>
+                <div class="form-message form-message--success" id="formSuccess" role="status" hidden>Заявка отправлена.</div>
+                <div class="wizard-actions">
+                  <button type="button" class="btn btn--outline" id="wizardBackB">Назад</button>
+                  <button type="submit" class="btn btn--primary" id="submitBtn">
+                    <span class="btn__text">Отправить</span>
+                    <span class="btn__loader" hidden></span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>

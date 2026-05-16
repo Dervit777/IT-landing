@@ -1,0 +1,10 @@
+{
+  "notify_email": "deripasko.v@gmail.com",
+  "smtp_host": "smtp.gmail.com",
+  "smtp_port": 587,
+  "smtp_tls": true,
+  "smtp_user": "ваш@email.com",
+  "smtp_password": "your-app-password",
+  "telegram_bot_token": "",
+  "telegram_chat_id": ""
+}
